@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Categoria | Libreria{% endblock %}
+{% block kicker %}CRUD de categoria{% endblock %}
+{% block heading %}Gestion de categorias{% endblock %}
+{% block copy %}Aqui puedes registrar, editar y eliminar categorias desde una sola pantalla, manteniendo la misma estructura general del sistema.{% endblock %}
+
+{% block top_actions %}
+<a href="{% url 'catalogo' %}" class="button button--ghost">Volver al catalogo</a>
+<a href="/admin/backend/categoria/" class="button button--primary">Abrir admin</a>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Categorias registradas</p>
+        <strong>{{ total_categorias }}</strong>
+        <span>Total general del modulo</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Categorias activas</p>
+        <strong>{{ total_activas }}</strong>
+        <span>Disponibles para organizar productos</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Con descripcion</p>
+        <strong>{{ total_con_descripcion }}</strong>
+        <span>Mas completas para documentar</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <article class="chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Listado completo</p>
+                <h3>Categorias del sistema</h3>
+            </div>
+            {% if categoria_actual %}
+            <a href="{% url 'categoria' %}" class="button button--ghost">Nueva categoria</a>
+            {% endif %}
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="form-alert" style="margin-bottom: 1rem; border-color: rgba(74, 222, 128, 0.35); background: rgba(20, 83, 45, 0.3); color: #bbf7d0;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripcion</th>
+                        <th>Imagen</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for categoria in categorias %}
+                    <tr>
+                        <td>{{ categoria.nombre }}</td>
+                        <td>{{ categoria.descripcion|default:"Sin descripcion" }}</td>
+                        <td>{{ categoria.imagen|default:"Sin imagen" }}</td>
+                        <td>{% if categoria.estado %}Activa{% else %}Inactiva{% endif %}</td>
+                        <td>
+                            <div class="quick-links quick-links--single">
+                                <a class="quick-link" href="{% url 'categoria_edit' categoria.id %}">Editar</a>
+                                <form method="post" action="{% url 'categoria_delete' categoria.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="quick-link quick-link--danger">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No hay categorias registradas todavia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="info-panel">
+        <div class="profile-card">
+            <p class="profile-card__eyebrow">{% if categoria_actual %}Modo edicion{% else %}Modo registro{% endif %}</p>
+            <h3>{% if categoria_actual %}Editar categoria{% else %}Crear categoria{% endif %}</h3>
+            <p>Completa el formulario y guarda los cambios en el mismo modulo.</p>
+        </div>
+
+        <div class="task-card">
+            <form method="post" class="login-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                <label class="checkbox">
+                    {{ field }}
+                    <span>{{ field.label }}</span>
+                </label>
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                    <small style="color: #fecaca;">{{ error }}</small>
+                    {% endfor %}
+                {% endif %}
+                {% else %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                        <small style="color: #fecaca;">{{ error }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </label>
+                {% endif %}
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <div class="form-alert">{{ error }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    {% if categoria_actual %}Actualizar categoria{% else %}Guardar categoria{% endif %}
+                </button>
+            </form>
+        </div>
+    </aside>
+</section>
+{% endblock %}

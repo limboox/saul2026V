@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Pedido | Libreria{% endblock %}
+{% block kicker %}CRUD de pedido{% endblock %}
+{% block heading %}Gestion de pedidos{% endblock %}
+{% block copy %}Aqui puedes registrar, editar y eliminar pedidos vinculados a personas, controlando montos, estado y pago dentro del mismo modulo.{% endblock %}
+
+{% block top_actions %}
+<a href="{% url 'prestamos' %}" class="button button--ghost">Volver a prestamos</a>
+<a href="/admin/backend/pedido/" class="button button--primary">Abrir admin</a>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Pedidos registrados</p>
+        <strong>{{ total_pedidos }}</strong>
+        <span>Total general del modulo</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Pagados</p>
+        <strong>{{ total_pagados }}</strong>
+        <span>Pedidos con estado de pago activo</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Ventas acumuladas</p>
+        <strong>{{ ventas_acumuladas }}</strong>
+        <span>Suma total declarada en pedidos</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <article class="chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Listado completo</p>
+                <h3>Pedidos del sistema</h3>
+            </div>
+            {% if pedido_actual %}
+            <a href="{% url 'pedido' %}" class="button button--ghost">Nuevo pedido</a>
+            {% endif %}
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="form-alert" style="margin-bottom: 1rem; border-color: rgba(74, 222, 128, 0.35); background: rgba(20, 83, 45, 0.3); color: #bbf7d0;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Codigo</th>
+                        <th>Persona</th>
+                        <th>Estado</th>
+                        <th>Total</th>
+                        <th>Pago</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pedido in pedidos %}
+                    <tr>
+                        <td>{{ pedido.numer_pedido }}</td>
+                        <td>{{ pedido.persona }}</td>
+                        <td>{{ pedido.estado }}</td>
+                        <td>{{ pedido.total }}</td>
+                        <td>{% if pedido.estado_pago %}Pagado{% else %}Pendiente{% endif %}</td>
+                        <td>
+                            <div class="quick-links quick-links--single">
+                                <a class="quick-link" href="{% url 'pedido_edit' pedido.id %}">Editar</a>
+                                <form method="post" action="{% url 'pedido_delete' pedido.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="quick-link quick-link--danger">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No hay pedidos registrados todavia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="info-panel">
+        <div class="profile-card">
+            <p class="profile-card__eyebrow">{% if pedido_actual %}Modo edicion{% else %}Modo registro{% endif %}</p>
+            <h3>{% if pedido_actual %}Editar pedido{% else %}Crear pedido{% endif %}</h3>
+            <p>Completa los montos con cuidado. El total debe cumplir la regla: subtotal - descuento + impuesto + costo de envio.</p>
+        </div>
+
+        <div class="task-card">
+            <form method="post" class="login-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                <label class="checkbox">
+                    {{ field }}
+                    <span>{{ field.label }}</span>
+                </label>
+                {% else %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                        <small style="color: #fecaca;">{{ error }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </label>
+                {% endif %}
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <div class="form-alert">{{ error }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    {% if pedido_actual %}Actualizar pedido{% else %}Guardar pedido{% endif %}
+                </button>
+            </form>
+        </div>
+    </aside>
+</section>
+{% endblock %}

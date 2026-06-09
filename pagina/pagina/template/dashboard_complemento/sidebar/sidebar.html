@@ -1,0 +1,112 @@
+{% load static %}
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+  <div class="sidebar-brand">
+    <a href="{% url 'dashboard' %}" class="brand-link">
+      <img
+        src="{% static 'assets/img/AdminLTELogo.png' %}"
+        alt="Logo"
+        class="brand-image opacity-75 shadow"
+      />
+      <span class="brand-text fw-light">Mi Panel</span>
+    </a>
+  </div>
+
+  <div class="sidebar-wrapper">
+    <nav class="mt-2">
+      <div class="px-3 pb-2">
+        <a
+          href="{% url 'dashboard' %}"
+          class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
+        >
+          <i class="bi bi-speedometer2" aria-hidden="true"></i>
+          Ir al dashboard
+        </a>
+      </div>
+
+      <ul
+        class="nav sidebar-menu flex-column"
+        data-lte-toggle="treeview"
+        role="navigation"
+        aria-label="Main navigation"
+        data-accordion="false"
+        id="navigation"
+      >
+        <li class="nav-header">INICIO</li>
+        <li class="nav-item">
+          <a href="{% url 'dashboard' %}" class="nav-link {% if active_section == 'dashboard' %}active{% endif %}">
+            <i class="nav-icon bi bi-speedometer2"></i>
+            <p>Dashboard</p>
+          </a>
+        </li>
+
+        <li class="nav-header">CATALOGO</li>
+        <li class="nav-item">
+          <a href="{% url 'categoria' %}" class="nav-link {% if active_section == 'categoria' %}active{% endif %}">
+            <i class="nav-icon bi bi-folder2-open"></i>
+            <p>Categorias</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'marca' %}" class="nav-link {% if active_section == 'marca' %}active{% endif %}">
+            <i class="nav-icon bi bi-tags"></i>
+            <p>Marcas</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'producto' %}" class="nav-link {% if active_section == 'producto' %}active{% endif %}">
+            <i class="nav-icon bi bi-box-seam"></i>
+            <p>Productos</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'descuento' %}" class="nav-link {% if active_section == 'descuento' %}active{% endif %}">
+            <i class="nav-icon bi bi-percent"></i>
+            <p>Descuentos</p>
+          </a>
+        </li>
+
+        <li class="nav-header">VENTAS</li>
+        <li class="nav-item">
+          <a href="{% url 'carrito' %}" class="nav-link {% if active_section == 'carrito' %}active{% endif %}">
+            <i class="nav-icon bi bi-cart3"></i>
+            <p>Carrito</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'pedido' %}" class="nav-link {% if active_section == 'pedido' %}active{% endif %}">
+            <i class="nav-icon bi bi-receipt"></i>
+            <p>Pedidos</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'pago' %}" class="nav-link {% if active_section == 'pago' %}active{% endif %}">
+            <i class="nav-icon bi bi-credit-card"></i>
+            <p>Pagos</p>
+          </a>
+        </li>
+
+        <li class="nav-header">PROVEEDORES</li>
+        <li class="nav-item">
+          <a href="{% url 'proveedor' %}" class="nav-link {% if active_section == 'proveedor' %}active{% endif %}">
+            <i class="nav-icon bi bi-people"></i>
+            <p>Proveedores</p>
+          </a>
+        </li>
+
+        <li class="nav-header">SISTEMA</li>
+        <li class="nav-item">
+          <a href="{% url 'reportes' %}" class="nav-link {% if active_section == 'reportes' %}active{% endif %}">
+            <i class="nav-icon bi bi-graph-up"></i>
+            <p>Reportes</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'configuracion' %}" class="nav-link {% if active_section == 'configuracion' %}active{% endif %}">
+            <i class="nav-icon bi bi-gear"></i>
+            <p>Configuracion</p>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</aside>

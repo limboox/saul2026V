@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Pago | Libreria{% endblock %}
+{% block kicker %}CRUD de pago{% endblock %}
+{% block heading %}Gestion de pagos{% endblock %}
+{% block copy %}Aqui puedes registrar, editar y eliminar pagos vinculados a pedidos, controlando montos, moneda, metodo y estado dentro del mismo modulo.{% endblock %}
+
+{% block top_actions %}
+<a href="{% url 'prestamos' %}" class="button button--ghost">Volver a prestamos</a>
+<a href="/admin/backend/pago/" class="button button--primary">Abrir admin</a>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Pagos registrados</p>
+        <strong>{{ total_pagos }}</strong>
+        <span>Total general del modulo</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Completados</p>
+        <strong>{{ total_completados }}</strong>
+        <span>Pagos cerrados correctamente</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Monto acumulado</p>
+        <strong>{{ monto_acumulado }}</strong>
+        <span>Suma general registrada</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <article class="chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Listado completo</p>
+                <h3>Pagos del sistema</h3>
+            </div>
+            {% if pago_actual %}
+            <a href="{% url 'pago' %}" class="button button--ghost">Nuevo pago</a>
+            {% endif %}
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="form-alert" style="margin-bottom: 1rem; border-color: rgba(74, 222, 128, 0.35); background: rgba(20, 83, 45, 0.3); color: #bbf7d0;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Persona</th>
+                        <th>Monto</th>
+                        <th>Metodo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pago in pagos %}
+                    <tr>
+                        <td>{{ pago.pedido.numer_pedido }}</td>
+                        <td>{{ pago.pedido.persona }}</td>
+                        <td>{{ pago.moneda }} {{ pago.monto }}</td>
+                        <td>{{ pago.metodo }}</td>
+                        <td>{{ pago.estado }}</td>
+                        <td>
+                            <div class="quick-links quick-links--single">
+                                <a class="quick-link" href="{% url 'pago_edit' pago.id %}">Editar</a>
+                                <form method="post" action="{% url 'pago_delete' pago.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="quick-link quick-link--danger">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No hay pagos registrados todavia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="info-panel">
+        <div class="profile-card">
+            <p class="profile-card__eyebrow">{% if pago_actual %}Modo edicion{% else %}Modo registro{% endif %}</p>
+            <h3>{% if pago_actual %}Editar pago{% else %}Crear pago{% endif %}</h3>
+            <p>Selecciona un pedido y registra el pago respetando el total disponible de ese pedido.</p>
+        </div>
+
+        <div class="task-card">
+            <form method="post" class="login-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                        <small style="color: #fecaca;">{{ error }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </label>
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <div class="form-alert">{{ error }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    {% if pago_actual %}Actualizar pago{% else %}Guardar pago{% endif %}
+                </button>
+            </form>
+        </div>
+    </aside>
+</section>
+{% endblock %}

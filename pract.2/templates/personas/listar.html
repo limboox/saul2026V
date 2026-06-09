@@ -1,0 +1,27 @@
+<h1>LISTA DE PERSONAS</h1>
+
+<a href="{% url 'crear_persona' %}">
+    Crear Persona
+</a>
+
+<hr>
+
+{% for persona in personas %}
+
+    <p>
+        {{ persona.dni }}
+        -
+        {{ persona.nombres }}
+        {{ persona.apellidos }}
+
+        <a href="{% url 'editar_persona' persona.id %}">
+            Editar
+        </a>
+
+        <a href="{% url 'eliminar_persona' persona.id %}">
+            Eliminar
+        </a>
+
+    </p>
+
+{% endfor %}

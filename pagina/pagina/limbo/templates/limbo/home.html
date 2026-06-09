@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limbo | Base de datos</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <main class="hero">
+        <section class="hero__content">
+            <p class="eyebrow">Aplicativo Limbo</p>
+            <h1>Tu area para modelos y tablas de base de datos</h1>
+            <p class="description">
+                Aqui ya tienes una tabla de ejemplo llamada <strong>TablaBase</strong>. Desde este
+                aplicativo puedes crear mas modelos y verlos luego desde el panel de administracion.
+            </p>
+            <div class="app-list">
+                <article class="app-card">
+                    <span class="app-card__tag">Modelo</span>
+                    <h2>TablaBase</h2>
+                    <p>Incluye nombre, descripcion, estado y fecha de creacion.</p>
+                </article>
+                <article class="app-card">
+                    <span class="app-card__tag">Registros</span>
+                    <h2>{{ total_registros }}</h2>
+                    <p>Conteo actual de filas guardadas en la base de datos.</p>
+                </article>
+            </div>
+            <div class="actions">
+                <a href="/admin/" class="button button--primary">Ver tablas en admin</a>
+                <a href="/" class="button button--ghost">Volver al frontend</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

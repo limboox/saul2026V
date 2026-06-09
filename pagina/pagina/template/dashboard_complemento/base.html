@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  {% include "dashboard_complemento/head/head.html" %}
+  <body class="{% block body_class %}layout-fixed sidebar-expand-lg bg-body-tertiary{% endblock %}">
+    <div class="app-wrapper">
+      {% include "dashboard_complemento/header/header.html" %}
+
+      {% include "dashboard_complemento/sidebar/sidebar.html" %}
+
+      <main class="app-main">
+        {% block content %}
+        
+        
+        
+        {% endblock %}
+      </main>
+
+      {% include "dashboard_complemento/footer/footer.html" %}
+    </div>
+
+    {% block extra_scripts %}{% endblock %}
+  </body>
+</html>

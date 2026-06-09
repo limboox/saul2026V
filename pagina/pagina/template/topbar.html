@@ -1,0 +1,15 @@
+<header class="dashboard-topbar">
+    <div>
+        <p class="dashboard-kicker">{{ page_kicker|default:"Resumen general" }}</p>
+        <h2>{{ page_heading|default:"Panel principal" }}</h2>
+        <p class="dashboard-copy">{{ page_copy|default:"Informacion general del sistema." }}</p>
+    </div>
+
+    <div class="dashboard-topbar__actions">
+        {% if topbar_back_url %}
+        <a href="{{ topbar_back_url }}" class="button button--ghost">{{ topbar_back_label|default:"Volver" }}</a>
+        {% endif %}
+        <a href="{{ topbar_admin_url|default:'/admin/' }}" class="button button--primary">{{ topbar_admin_label|default:"Abrir admin" }}</a>
+        <a href="{% url 'logout' %}" class="button button--ghost">Cerrar sesion</a>
+    </div>
+</header>

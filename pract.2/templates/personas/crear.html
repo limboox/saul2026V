@@ -1,0 +1,32 @@
+<h1>CREAR PERSONA</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input type="text" name="dni"
+    placeholder="DNI">
+
+    <br><br>
+
+    <input type="text" name="nombres"
+    placeholder="Nombres">
+
+    <br><br>
+
+    <input type="text" name="apellidos"
+    placeholder="Apellidos">
+
+    <br><br>
+
+    <button type="submit">
+        Guardar
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'listar_personas' %}">
+    Volver
+</a>

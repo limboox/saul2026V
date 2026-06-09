@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend | Segundo aplicativo</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <main class="hero">
+        <section class="hero__content">
+            <p class="eyebrow">Aplicativo Backend</p>
+            <h1>Este espacio queda listo para tu logica interna</h1>
+            <p class="description">
+                El aplicativo <strong>backend</strong> ya tiene su propia vista y ruta. Desde aqui
+                puedes separar procesos, vistas internas o la logica que despues conectes con modelos.
+            </p>
+            <div class="app-list">
+                <article class="app-card">
+                    <span class="app-card__tag">Ruta</span>
+                    <h2>/backend/</h2>
+                    <p>Separada del frontend para que el proyecto quede mas ordenado.</p>
+                </article>
+                <article class="app-card">
+                    <span class="app-card__tag">Conexion</span>
+                    <h2>Con limbo</h2>
+                    <p>Puedes usar esta app junto a los modelos que iran creciendo en limbo.</p>
+                </article>
+            </div>
+            <div class="actions">
+                <a href="/" class="button button--primary">Volver al frontend</a>
+                <a href="/limbo/" class="button button--ghost">Ver limbo</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

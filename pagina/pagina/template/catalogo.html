@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Catalogo | Libreria{% endblock %}
+{% block kicker %}Modulo maestro{% endblock %}
+{% block heading %}Catalogo del sistema{% endblock %}
+{% block copy %}Este modulo esta conectado directamente con `Producto`, `Categoria`, `Marca` y `Proveedor`, que son las entidades principales de tu inventario.{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Productos</p>
+        <strong>{{ total_productos }}</strong>
+        <span>{{ productos_activos }} activos</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Categorias</p>
+        <strong>{{ total_categorias }}</strong>
+        <span>Organizan tu inventario</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Proveedores</p>
+        <strong>{{ total_proveedores }}</strong>
+        <span>{{ total_marcas }} marcas registradas</span>
+    </article>
+</section>
+
+<section class="module-layout">
+    <article class="table-card">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Inventario visible</p>
+                <h3>Productos destacados</h3>
+            </div>
+            <a href="{% url 'producto' %}" class="button button--ghost">Administrar productos</a>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Categoria</th>
+                    <th>Marca</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.nombre }}</td>
+                    <td>{{ producto.categoria.nombre }}</td>
+                    <td>{{ producto.marca.nombre }}</td>
+                    <td>{{ producto.stock }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No hay productos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+
+    <div class="module-grid module-grid--compact">
+        <article class="table-card">
+            <div class="panel-heading">
+                <div>
+                    <p class="panel-heading__eyebrow">Categorias</p>
+                    <h3>Listado rapido</h3>
+                </div>
+                <a href="{% url 'categoria' %}" class="button button--ghost">Editar</a>
+            </div>
+            <ul class="entity-list">
+                {% for categoria in categorias %}
+                <li><strong>{{ categoria.nombre }}</strong><span>{{ categoria.descripcion|default:"Sin descripcion" }}</span></li>
+                {% empty %}
+                <li><strong>Sin categorias</strong><span>Crea una categoria desde el admin.</span></li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="table-card">
+            <div class="panel-heading">
+                <div>
+                    <p class="panel-heading__eyebrow">Marcas</p>
+                    <h3>Identidad comercial</h3>
+                </div>
+                <a href="{% url 'marca' %}" class="button button--ghost">Editar</a>
+            </div>
+            <ul class="entity-list">
+                {% for marca in marcas %}
+                <li><strong>{{ marca.nombre }}</strong><span>{{ marca.pais_origen|default:"Origen no definido" }}</span></li>
+                {% empty %}
+                <li><strong>Sin marcas</strong><span>Agrega marcas para clasificar mejor los productos.</span></li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="table-card">
+            <div class="panel-heading">
+                <div>
+                    <p class="panel-heading__eyebrow">Proveedores</p>
+                    <h3>Red de abastecimiento</h3>
+                </div>
+                <a href="{% url 'proveedor' %}" class="button button--ghost">Editar</a>
+            </div>
+            <ul class="entity-list">
+                {% for proveedor in proveedores %}
+                <li><strong>{{ proveedor.persona }}</strong><span>RUC {{ proveedor.ruc }}</span></li>
+                {% empty %}
+                <li><strong>Sin proveedores</strong><span>Vincula personas con proveedores para activar compras.</span></li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+</section>
+{% endblock %}

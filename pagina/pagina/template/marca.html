@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Marca | Libreria{% endblock %}
+{% block kicker %}CRUD de marca{% endblock %}
+{% block heading %}Gestion de marcas{% endblock %}
+{% block copy %}Aqui puedes registrar, editar y eliminar marcas desde una sola pantalla, manteniendo la misma estructura general del sistema.{% endblock %}
+
+{% block top_actions %}
+<a href="{% url 'catalogo' %}" class="button button--ghost">Volver al catalogo</a>
+<a href="/admin/backend/marca/" class="button button--primary">Abrir admin</a>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Marcas registradas</p>
+        <strong>{{ total_marcas }}</strong>
+        <span>Total general del modulo</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Marcas activas</p>
+        <strong>{{ total_activas }}</strong>
+        <span>Disponibles para productos</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Destacadas</p>
+        <strong>{{ total_destacadas }}</strong>
+        <span>Con mayor prioridad visual</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <article class="chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Listado completo</p>
+                <h3>Marcas del sistema</h3>
+            </div>
+            {% if marca_actual %}
+            <a href="{% url 'marca' %}" class="button button--ghost">Nueva marca</a>
+            {% endif %}
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="form-alert" style="margin-bottom: 1rem; border-color: rgba(74, 222, 128, 0.35); background: rgba(20, 83, 45, 0.3); color: #bbf7d0;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Pais</th>
+                        <th>Sitio web</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for marca in marcas %}
+                    <tr>
+                        <td>{{ marca.nombre }}</td>
+                        <td>{{ marca.pais_origen|default:"No definido" }}</td>
+                        <td>
+                            {% if marca.sitio_web %}
+                            <a class="login-link" href="{{ marca.sitio_web }}" target="_blank" rel="noopener noreferrer">Ver sitio</a>
+                            {% else %}
+                            Sin sitio
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if marca.estado %}Activa{% else %}Inactiva{% endif %}
+                            {% if marca.destacados %} / Destacada{% endif %}
+                        </td>
+                        <td>
+                            <div class="quick-links quick-links--single">
+                                <a class="quick-link" href="{% url 'marca_edit' marca.id %}">Editar</a>
+                                <form method="post" action="{% url 'marca_delete' marca.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="quick-link quick-link--danger">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No hay marcas registradas todavia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="info-panel">
+        <div class="profile-card">
+            <p class="profile-card__eyebrow">{% if marca_actual %}Modo edicion{% else %}Modo registro{% endif %}</p>
+            <h3>{% if marca_actual %}Editar marca{% else %}Crear marca{% endif %}</h3>
+            <p>Completa el formulario y guarda los cambios en el mismo modulo.</p>
+        </div>
+
+        <div class="task-card">
+            <form method="post" class="login-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                <label class="checkbox">
+                    {{ field }}
+                    <span>{{ field.label }}</span>
+                </label>
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                    <small style="color: #fecaca;">{{ error }}</small>
+                    {% endfor %}
+                {% endif %}
+                {% else %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                        <small style="color: #fecaca;">{{ error }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </label>
+                {% endif %}
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <div class="form-alert">{{ error }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    {% if marca_actual %}Actualizar marca{% else %}Guardar marca{% endif %}
+                </button>
+            </form>
+        </div>
+    </aside>
+</section>
+{% endblock %}

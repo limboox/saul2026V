@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios | Segundo aplicativo</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <main class="hero">
+        <section class="hero__content">
+            <p class="eyebrow">Aplicativo 2</p>
+            <h1>Servicios ya esta funcionando</h1>
+            <p class="description">
+                Este segundo aplicativo tiene su propia ruta, vista y plantilla. Asi puedes
+                mostrar en clase que el proyecto ya maneja dos apps separadas dentro de Django.
+            </p>
+            <div class="app-list">
+                <article class="app-card">
+                    <span class="app-card__tag">Ruta</span>
+                    <h2>/servicios/</h2>
+                    <p>Vista independiente conectada desde el archivo principal de URLs.</p>
+                </article>
+                <article class="app-card">
+                    <span class="app-card__tag">Objetivo</span>
+                    <h2>Seguir ampliando</h2>
+                    <p>Puedes convertir esta base en catalogo, contacto o portafolio.</p>
+                </article>
+            </div>
+            <div class="actions">
+                <a href="/" class="button button--primary">Volver al inicio</a>
+                <a href="/admin/" class="button button--ghost">Abrir admin</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

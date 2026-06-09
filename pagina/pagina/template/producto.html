@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Producto | Libreria{% endblock %}
+{% block kicker %}CRUD de producto{% endblock %}
+{% block heading %}Gestion de productos{% endblock %}
+{% block copy %}Aqui puedes registrar, editar y eliminar productos usando las categorias, marcas y proveedores que ya has creado en el sistema.{% endblock %}
+
+{% block top_actions %}
+<a href="{% url 'catalogo' %}" class="button button--ghost">Volver al catalogo</a>
+<a href="/admin/backend/producto/" class="button button--primary">Abrir admin</a>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Productos registrados</p>
+        <strong>{{ total_productos }}</strong>
+        <span>Total general del modulo</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Con stock</p>
+        <strong>{{ total_con_stock }}</strong>
+        <span>Disponibles para inventario</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Con descuento</p>
+        <strong>{{ total_con_descuento }}</strong>
+        <span>Relacionados con promociones</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <article class="chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Listado completo</p>
+                <h3>Productos del sistema</h3>
+            </div>
+            {% if producto_actual %}
+            <a href="{% url 'producto' %}" class="button button--ghost">Nuevo producto</a>
+            {% endif %}
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="form-alert" style="margin-bottom: 1rem; border-color: rgba(74, 222, 128, 0.35); background: rgba(20, 83, 45, 0.3); color: #bbf7d0;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Categoria</th>
+                        <th>Marca</th>
+                        <th>Proveedor</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos %}
+                    <tr>
+                        <td>{{ producto.nombre }}</td>
+                        <td>{{ producto.categoria.nombre }}</td>
+                        <td>{{ producto.marca.nombre }}</td>
+                        <td>{{ producto.proveedor.persona }}</td>
+                        <td>{{ producto.precio }}</td>
+                        <td>{{ producto.stock }}</td>
+                        <td>
+                            <div class="quick-links quick-links--single">
+                                <a class="quick-link" href="{% url 'producto_edit' producto.id %}">Editar</a>
+                                <form method="post" action="{% url 'producto_delete' producto.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="quick-link quick-link--danger">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">No hay productos registrados todavia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="info-panel">
+        <div class="profile-card">
+            <p class="profile-card__eyebrow">{% if producto_actual %}Modo edicion{% else %}Modo registro{% endif %}</p>
+            <h3>{% if producto_actual %}Editar producto{% else %}Crear producto{% endif %}</h3>
+            <p>Completa el formulario y conecta el producto con sus relaciones principales.</p>
+        </div>
+
+        <div class="task-card">
+            <form method="post" class="login-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                <label class="checkbox">
+                    {{ field }}
+                    <span>{{ field.label }}</span>
+                </label>
+                {% elif field.name == "descuento" %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                        <small style="color: #fecaca;">{{ error }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </label>
+                {% else %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                        <small style="color: #fecaca;">{{ error }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </label>
+                {% endif %}
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <div class="form-alert">{{ error }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    {% if producto_actual %}Actualizar producto{% else %}Guardar producto{% endif %}
+                </button>
+            </form>
+        </div>
+    </aside>
+</section>
+{% endblock %}

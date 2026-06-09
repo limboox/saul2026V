@@ -1,0 +1,35 @@
+<h1>EDITAR PERSONA</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input type="text"
+    name="dni"
+    value="{{ persona.dni }}">
+
+    <br><br>
+
+    <input type="text"
+    name="nombres"
+    value="{{ persona.nombres }}">
+
+    <br><br>
+
+    <input type="text"
+    name="apellidos"
+    value="{{ persona.apellidos }}">
+
+    <br><br>
+
+    <button type="submit">
+        Actualizar
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'listar_personas' %}">
+    Volver
+</a>

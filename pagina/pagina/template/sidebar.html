@@ -1,0 +1,92 @@
+<aside class="dashboard-sidebar">
+    <div class="brand-block">
+        <span class="brand-mark">LB</span>
+        <div>
+            <p class="brand-label">Panel administrativo</p>
+            <h1>Libreria Central</h1>
+        </div>
+    </div>
+
+    <nav class="dashboard-nav" aria-label="Navegacion principal">
+        <!-- Dashboard Principal -->
+        <a class="dashboard-nav__item {% if active_section == 'dashboard' %}is-active{% endif %}" href="{% url 'dashboard' %}">
+            <span class="dashboard-nav__icon">📊</span>
+            <span>Dashboard</span>
+        </a>
+
+        <!-- Gestión de Catálogo -->
+        <div class="dashboard-nav__section">Catálogo</div>
+        
+        <a class="dashboard-nav__item {% if active_section == 'categoria' %}is-active{% endif %}" href="{% url 'categoria' %}">
+            <span class="dashboard-nav__icon">📂</span>
+            <span>Categoría</span>
+        </a>
+        <a class="dashboard-nav__item {% if active_section == 'marca' %}is-active{% endif %}" href="{% url 'marca' %}">
+            <span class="dashboard-nav__icon">🏷️</span>
+            <span>Marca</span>
+        </a>
+        <a class="dashboard-nav__item {% if active_section == 'producto' %}is-active{% endif %}" href="{% url 'producto' %}">
+            <span class="dashboard-nav__icon">📦</span>
+            <span>Producto</span>
+        </a>
+        <a class="dashboard-nav__item {% if active_section == 'descuento' %}is-active{% endif %}" href="{% url 'descuento' %}">
+            <span class="dashboard-nav__icon">🏷️</span>
+            <span>Descuento</span>
+        </a>
+
+        <!-- Gestión de Proveedores -->
+        <div class="dashboard-nav__section">Proveedores</div>
+        
+        <a class="dashboard-nav__item {% if active_section == 'proveedor' %}is-active{% endif %}" href="{% url 'proveedor' %}">
+            <span class="dashboard-nav__icon">🤝</span>
+            <span>Proveedor</span>
+        </a>
+
+        <!-- Gestión de Pedidos y Carrito -->
+        <div class="dashboard-nav__section">Ventas</div>
+        
+        <a class="dashboard-nav__item {% if active_section == 'carrito' %}is-active{% endif %}" href="{% url 'carrito' %}">
+            <span class="dashboard-nav__icon">🛒</span>
+            <span>Carrito</span>
+        </a>
+        <a class="dashboard-nav__item {% if active_section == 'pedido' %}is-active{% endif %}" href="{% url 'pedido' %}">
+            <span class="dashboard-nav__icon">📋</span>
+            <span>Pedido</span>
+        </a>
+        <a class="dashboard-nav__item {% if active_section == 'pago' %}is-active{% endif %}" href="{% url 'pago' %}">
+            <span class="dashboard-nav__icon">💳</span>
+            <span>Pago</span>
+        </a>
+
+        <!-- Gestión de Biblioteca -->
+        <div class="dashboard-nav__section">Biblioteca</div>
+        
+        <a class="dashboard-nav__item {% if active_section == 'prestamos' %}is-active{% endif %}" href="{% url 'prestamos' %}">
+            <span class="dashboard-nav__icon">📚</span>
+            <span>Préstamos</span>
+        </a>
+        <a class="dashboard-nav__item {% if active_section == 'catalogo' %}is-active{% endif %}" href="{% url 'catalogo' %}">
+            <span class="dashboard-nav__icon">📖</span>
+            <span>Catálogo</span>
+        </a>
+
+        <!-- Reportes y Configuración -->
+        <div class="dashboard-nav__section">Sistema</div>
+        
+        <a class="dashboard-nav__item {% if active_section == 'reportes' %}is-active{% endif %}" href="{% url 'reportes' %}">
+            <span class="dashboard-nav__icon">📈</span>
+            <span>Reportes</span>
+        </a>
+        <a class="dashboard-nav__item {% if active_section == 'configuracion' %}is-active{% endif %}" href="{% url 'configuracion' %}">
+            <span class="dashboard-nav__icon">⚙️</span>
+            <span>Configuración</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-card">
+        <p class="sidebar-card__eyebrow">Acceso rapido</p>
+        <h2>Administracion del sistema</h2>
+        <p>Desde aqui puedes abrir tu dashboard o entrar al panel administrativo para editar registros.</p>
+        <a href="/admin/" class="button button--primary button--block">Abrir admin</a>
+    </div>
+</aside>

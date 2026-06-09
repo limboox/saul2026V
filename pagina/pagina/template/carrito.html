@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Carrito | Libreria{% endblock %}
+{% block kicker %}Gestion de carrito{% endblock %}
+{% block heading %}Carritos de compra{% endblock %}
+{% block copy %}Aqui puedes consultar los carritos activos de tus clientes y revisar los detalles de compra.{% endblock %}
+
+{% block top_actions %}
+<a href="{% url 'prestamos' %}" class="button button--ghost">Volver a prestamos</a>
+<a href="/admin/backend/carrito/" class="button button--primary">Abrir admin</a>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Carritos totales</p>
+        <strong>{{ total_carritos }}</strong>
+        <span>Total general de carritos registrados</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Carritos activos</p>
+        <strong>{{ total_activos }}</strong>
+        <span>Carritos en proceso de compra</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Clientes unicos</p>
+        <strong>{{ total_personas_con_carrito }}</strong>
+        <span>Personas con carrito registrado</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <article class="chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Listado completo</p>
+                <h3>Carritos del sistema</h3>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="form-alert" style="margin-bottom: 1rem; border-color: rgba(74, 222, 128, 0.35); background: rgba(20, 83, 45, 0.3); color: #bbf7d0;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Persona</th>
+                        <th>Estado</th>
+                        <th>Fecha de creacion</th>
+                        <th>Detalles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for carrito in carritos %}
+                    <tr>
+                        <td>{{ carrito.persona }}</td>
+                        <td>
+                            <span class="badge {% if carrito.estado == 'activo' %}badge--success{% else %}badge--secondary{% endif %}">
+                                {{ carrito.estado|upper }}
+                            </span>
+                        </td>
+                        <td>{{ carrito.creado|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'carrito' %}" class="quick-link">Ver detalles</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No hay carritos registrados todavia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="info-panel">
+        <div class="profile-card">
+            <p class="profile-card__eyebrow">Informacion del modulo</p>
+            <h3>¿Como funciona?</h3>
+            <p>Los carritos se crean automaticamente cuando un cliente agrega productos. Aqui puedes monitorear su actividad y estado.</p>
+        </div>
+
+        <div class="task-card">
+            <p class="task-card__title">Resumen rapido</p>
+            <ul class="task-list">
+                <li>Total de carritos: <strong>{{ total_carritos }}</strong></li>
+                <li>Activos ahora: <strong>{{ total_activos }}</strong></li>
+                <li>Clientes con carrito: <strong>{{ total_personas_con_carrito }}</strong></li>
+            </ul>
+        </div>
+
+        <div class="doc-card">
+            <p class="doc-card__eyebrow">Nota</p>
+            <h4>Estado de carritos</h4>
+            <p>Los carritos permanecen activos hasta que se conviertan en pedido o sean abandonados.</p>
+        </div>
+    </aside>
+</section>
+{% endblock %}

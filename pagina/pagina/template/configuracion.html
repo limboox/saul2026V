@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Configuracion | Libreria{% endblock %}
+{% block kicker %}Ajustes y control{% endblock %}
+{% block heading %}Configuracion del sistema{% endblock %}
+{% block copy %}Aqui agrupamos las entidades maestras y los accesos de administracion que sostienen el resto del dashboard.{% endblock %}
+
+{% block content %}
+<section class="module-grid">
+    <article class="module-card">
+        <p class="panel-heading__eyebrow">Entidad base</p>
+        <h3>Categorias</h3>
+        <div class="module-card__big-number">{{ total_categorias }}</div>
+        <p>Definen la estructura general del catalogo.</p>
+        <a href="{% url 'categoria' %}" class="button button--ghost">Abrir categorias</a>
+    </article>
+    <article class="module-card">
+        <p class="panel-heading__eyebrow">Entidad base</p>
+        <h3>Marcas</h3>
+        <div class="module-card__big-number">{{ total_marcas }}</div>
+        <p>Organizan proveedores y productos por identidad comercial.</p>
+        <a href="{% url 'marca' %}" class="button button--ghost">Abrir marcas</a>
+    </article>
+    <article class="module-card">
+        <p class="panel-heading__eyebrow">Promociones</p>
+        <h3>Descuentos</h3>
+        <div class="module-card__big-number">{{ descuentos_activos }}</div>
+        <p>Permiten configurar campañas y periodos promocionales.</p>
+        <a href="{% url 'descuento' %}" class="button button--ghost">Abrir descuentos</a>
+    </article>
+    <article class="module-card">
+        <p class="panel-heading__eyebrow">Personas</p>
+        <h3>Proveedores</h3>
+        <div class="module-card__big-number">{{ total_proveedores }}</div>
+        <p>Relacionados con `Persona` para sostener compras y abastecimiento.</p>
+        <a href="{% url 'proveedor' %}" class="button button--ghost">Abrir proveedores</a>
+    </article>
+</section>
+
+<section class="module-layout">
+    <article class="table-card">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Descuentos</p>
+                <h3>Configuracion promocional</h3>
+            </div>
+            <a href="{% url 'descuento' %}" class="button button--ghost">Editar</a>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Porcentaje</th>
+                    <th>Limite</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for descuento in descuentos %}
+                <tr>
+                    <td>{{ descuento.porcentaje }}%</td>
+                    <td>{{ descuento.limite_uso }}</td>
+                    <td>{{ descuento.fecha_inicio|date:"d/m/Y" }}</td>
+                    <td>{{ descuento.fecha_fin|date:"d/m/Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No hay descuentos configurados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+
+    <article class="table-card">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Accesos rapidos</p>
+                <h3>Administra entidades</h3>
+            </div>
+            <a href="/admin/" class="button button--primary">Panel admin</a>
+        </div>
+        <div class="quick-links">
+            <a class="quick-link" href="{% url 'categoria' %}">Categorias</a>
+            <a class="quick-link" href="{% url 'marca' %}">Marcas</a>
+            <a class="quick-link" href="{% url 'proveedor' %}">Proveedores</a>
+            <a class="quick-link" href="{% url 'producto' %}">Productos</a>
+            <a class="quick-link" href="{% url 'pedido' %}">Pedidos</a>
+            <a class="quick-link" href="{% url 'pago' %}">Pagos</a>
+        </div>
+    </article>
+</section>
+{% endblock %}

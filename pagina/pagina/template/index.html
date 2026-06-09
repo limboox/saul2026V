@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20260515">
+    <title>Login | Libreria</title>
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-shell">
+            <article class="login-showcase">
+                <span class="login-showcase__badge">Biblioteca digital</span>
+                <h1>Bienvenido de nuevo</h1>
+                <p>
+                    Accede a tu cuenta para gestionar prestamos, consultar catalogos
+                    y mantener el control de tu libreria desde un solo lugar.
+                </p>
+
+                <div class="login-showcase__metrics">
+                    <div class="metric-card">
+                        <strong>24/7</strong>
+                        <span>Acceso seguro desde cualquier dispositivo</span>
+                    </div>
+                    <div class="metric-card">
+                        <strong>+1200</strong>
+                        <span>Libros y recursos listos para administrar</span>
+                    </div>
+                </div>
+            </article>
+
+            <section class="login-panel">
+                <div class="login-panel__header">
+                    <span class="login-panel__eyebrow">Iniciar sesion</span>
+                    <h2>Acceso seguro</h2>
+                    <p>Ingresa tus credenciales para continuar.</p>
+                </div>
+
+                <form class="login-form" id="login-form" method="post" action="{% url 'validador' %}">
+                    {% csrf_token %}
+
+                    <div class="form-alert {% if not error_message %}is-hidden{% endif %}" id="form-alert" role="alert">
+                        {% if error_message %}
+                        {{ error_message }}
+                        {% endif %}
+                    </div>
+
+                    <label class="field">
+                        <span>Correo o usuario</span>
+                        <input type="text" name="email" placeholder="nombre@correo.com" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Contrasena</span>
+                        <input type="password" name="password" placeholder="Ingresa tu contrasena" required>
+                    </label>
+
+                    <div class="login-form__meta">
+                        <label class="checkbox">
+                            <input type="checkbox" name="remember">
+                            <span>Recordarme</span>
+                        </label>
+                        <a href="#" class="login-link">Olvidaste tu contrasena?</a>
+                    </div>
+
+                    <button type="submit" class="login-button" id="login-button">
+                        <span class="login-button__label">Ingresar ahora</span>
+                    </button>
+                </form>
+
+                <p class="login-panel__terms">
+                    Al iniciar sesion aceptas nuestros
+                    <a href="#" class="login-link">Terminos del servicio</a>
+                    y
+                    <a href="#" class="login-link">Politica de privacidad</a>.
+                </p>
+            </section>
+        </section>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script>
+        $(function () {
+            const $form = $("#login-form");
+            const $alert = $("#form-alert");
+            const $button = $("#login-button");
+            const $buttonLabel = $(".login-button__label");
+            const defaultLabel = $buttonLabel.text();
+
+            function showError(message) {
+                $alert.text(message).removeClass("is-hidden");
+            }
+
+            function setLoadingState(isLoading) {
+                $button.prop("disabled", isLoading);
+                $button.toggleClass("is-loading", isLoading);
+                $buttonLabel.text(isLoading ? "Validando..." : defaultLabel);
+            }
+
+            $form.on("submit", function (event) {
+                event.preventDefault();
+                $alert.addClass("is-hidden").text("");
+                setLoadingState(true);
+
+                $.ajax({
+                    url: $form.attr("action") || window.location.pathname,
+                    type: "POST",
+                    data: $form.serialize(),
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                }).done(function (response) {
+                    window.location.href = response.redirect_url;
+                }).fail(function (xhr) {
+                    const response = xhr.responseJSON || {};
+                    showError(response.error_message || "No se pudo iniciar sesion. Intenta otra vez.");
+                }).always(function () {
+                    setLoadingState(false);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

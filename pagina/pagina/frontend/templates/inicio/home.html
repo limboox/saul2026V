@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page | Inicio</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <main class="hero">
+        <section class="hero__content">
+            <p class="eyebrow">Proyecto Django</p>
+            <h1>Tu primer aplicativo ya esta listo</h1>
+            <p class="description">
+                Esta landing page sale desde el aplicativo <strong>inicio</strong>. Desde aqui
+                puedes seguir agregando secciones, formularios o mas apps cuando te pongas al dia.
+            </p>
+            <div class="app-list">
+                <article class="app-card">
+                    <span class="app-card__tag">App 1</span>
+                    <h2>Inicio</h2>
+                    <p>Landing principal del proyecto con el acceso base del sitio.</p>
+                </article>
+                <article class="app-card">
+                    <span class="app-card__tag">App 2</span>
+                    <h2>Servicios</h2>
+                    <p>Segundo aplicativo creado para mostrar otra seccion independiente.</p>
+                </article>
+            </div>
+            <div class="actions">
+                <a href="/servicios/" class="button button--primary">Ver servicios</a>
+                <a href="/admin/" class="button button--primary">Ir al admin</a>
+                <a href="https://docs.djangoproject.com/en/6.0/" class="button button--ghost">Ver Django</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

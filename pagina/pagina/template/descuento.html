@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Descuento | Libreria{% endblock %}
+{% block kicker %}CRUD de descuento{% endblock %}
+{% block heading %}Gestion de descuentos{% endblock %}
+{% block copy %}Aqui puedes registrar, editar y eliminar descuentos para tus productos, controlando porcentaje, vigencia y limite de uso dentro del mismo modulo.{% endblock %}
+
+{% block top_actions %}
+<a href="{% url 'configuracion' %}" class="button button--ghost">Volver a configuracion</a>
+<a href="/admin/backend/descuento/" class="button button--primary">Abrir admin</a>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Descuentos registrados</p>
+        <strong>{{ descuentos|length }}</strong>
+        <span>Total general del modulo</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Activos</p>
+        <strong>{{ total_activos }}</strong>
+        <span>Promociones vigentes</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Suma de porcentaje</p>
+        <strong>{{ promedio_descuento }}</strong>
+        <span>Referencia acumulada de promociones</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <article class="chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Listado completo</p>
+                <h3>Descuentos del sistema</h3>
+            </div>
+            {% if descuento_actual %}
+            <a href="{% url 'descuento' %}" class="button button--ghost">Nuevo descuento</a>
+            {% endif %}
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="form-alert" style="margin-bottom: 1rem; border-color: rgba(74, 222, 128, 0.35); background: rgba(20, 83, 45, 0.3); color: #bbf7d0;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Porcentaje</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Limite</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for descuento in descuentos %}
+                    <tr>
+                        <td>{{ descuento.porcentaje }}%</td>
+                        <td>{{ descuento.fecha_inicio|date:"d/m/Y H:i" }}</td>
+                        <td>{{ descuento.fecha_fin|date:"d/m/Y H:i" }}</td>
+                        <td>{{ descuento.limite_uso }}</td>
+                        <td>{% if descuento.estado %}Activo{% else %}Inactivo{% endif %}</td>
+                        <td>
+                            <div class="quick-links quick-links--single">
+                                <a class="quick-link" href="{% url 'descuento_edit' descuento.id %}">Editar</a>
+                                <form method="post" action="{% url 'descuento_delete' descuento.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="quick-link quick-link--danger">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No hay descuentos registrados todavia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="info-panel">
+        <div class="profile-card">
+            <p class="profile-card__eyebrow">{% if descuento_actual %}Modo edicion{% else %}Modo registro{% endif %}</p>
+            <h3>{% if descuento_actual %}Editar descuento{% else %}Crear descuento{% endif %}</h3>
+            <p>Completa porcentaje, rango de fechas y limite. Recuerda que la fecha fin debe ser posterior a la fecha inicio.</p>
+        </div>
+
+        <div class="task-card">
+            <form method="post" class="login-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                <label class="checkbox">
+                    {{ field }}
+                    <span>{{ field.label }}</span>
+                </label>
+                {% else %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                        <small style="color: #fecaca;">{{ error }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </label>
+                {% endif %}
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <div class="form-alert">{{ error }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    {% if descuento_actual %}Actualizar descuento{% else %}Guardar descuento{% endif %}
+                </button>
+            </form>
+        </div>
+    </aside>
+</section>
+{% endblock %}

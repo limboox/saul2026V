@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Proveedor | Libreria{% endblock %}
+{% block kicker %}CRUD de proveedor{% endblock %}
+{% block heading %}Gestion de proveedores{% endblock %}
+{% block copy %}Aqui puedes registrar, editar y eliminar proveedores relacionados con personas, manteniendo la misma estructura general del sistema.{% endblock %}
+
+{% block top_actions %}
+<a href="{% url 'catalogo' %}" class="button button--ghost">Volver al catalogo</a>
+<a href="/admin/backend/proveedor/" class="button button--primary">Abrir admin</a>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-card__label">Proveedores registrados</p>
+        <strong>{{ total_proveedores }}</strong>
+        <span>Total general del modulo</span>
+    </article>
+    <article class="stat-card stat-card--featured">
+        <p class="stat-card__label">Proveedores activos</p>
+        <strong>{{ total_activos }}</strong>
+        <span>Disponibles para productos y compras</span>
+    </article>
+    <article class="stat-card">
+        <p class="stat-card__label">Con telefono</p>
+        <strong>{{ total_con_telefono }}</strong>
+        <span>Listos para contacto directo</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <article class="chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="panel-heading__eyebrow">Listado completo</p>
+                <h3>Proveedores del sistema</h3>
+            </div>
+            {% if proveedor_actual %}
+            <a href="{% url 'proveedor' %}" class="button button--ghost">Nuevo proveedor</a>
+            {% endif %}
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="form-alert" style="margin-bottom: 1rem; border-color: rgba(74, 222, 128, 0.35); background: rgba(20, 83, 45, 0.3); color: #bbf7d0;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Persona</th>
+                        <th>RUC</th>
+                        <th>Telefono</th>
+                        <th>Puntuacion</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for proveedor in proveedores %}
+                    <tr>
+                        <td>{{ proveedor.persona }}</td>
+                        <td>{{ proveedor.ruc }}</td>
+                        <td>{{ proveedor.telefono_empresa|default:"Sin telefono" }}</td>
+                        <td>{{ proveedor.puntuacion }}</td>
+                        <td>{% if proveedor.estado %}Activo{% else %}Inactivo{% endif %}</td>
+                        <td>
+                            <div class="quick-links quick-links--single">
+                                <a class="quick-link" href="{% url 'proveedor_edit' proveedor.id %}">Editar</a>
+                                <form method="post" action="{% url 'proveedor_delete' proveedor.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="quick-link quick-link--danger">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No hay proveedores registrados todavia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <aside class="info-panel">
+        <div class="profile-card">
+            <p class="profile-card__eyebrow">{% if proveedor_actual %}Modo edicion{% else %}Modo registro{% endif %}</p>
+            <h3>{% if proveedor_actual %}Editar proveedor{% else %}Crear proveedor{% endif %}</h3>
+            <p>Selecciona una persona, completa los datos y guarda los cambios en el mismo modulo.</p>
+        </div>
+
+        <div class="task-card">
+            <form method="post" class="login-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                <label class="checkbox">
+                    {{ field }}
+                    <span>{{ field.label }}</span>
+                </label>
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                    <small style="color: #fecaca;">{{ error }}</small>
+                    {% endfor %}
+                {% endif %}
+                {% else %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                        <small style="color: #fecaca;">{{ error }}</small>
+                        {% endfor %}
+                    {% endif %}
+                </label>
+                {% endif %}
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                    <div class="form-alert">{{ error }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    {% if proveedor_actual %}Actualizar proveedor{% else %}Guardar proveedor{% endif %}
+                </button>
+            </form>
+        </div>
+    </aside>
+</section>
+{% endblock %}
