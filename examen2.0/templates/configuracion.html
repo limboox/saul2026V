@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head section-head-spaced">
+    <div>
+        <span class="eyebrow">Configuracion</span>
+        <h2>Ajustes del panel</h2>
+        <p>Organiza accesos, apariencia y media principal sin perder la vista del proyecto.</p>
+    </div>
+</section>
+
+<section class="settings-grid">
+    <article class="settings-card">
+        <span class="eyebrow">Apariencia</span>
+        <h3>Tema y layout</h3>
+        <p>El panel mantiene una estética LEGO Technic sobria con contraste claro y oscuro.</p>
+        <a class="btn-secondary" href="{% url 'dashboard' %}">Volver al panel</a>
+    </article>
+
+    <article class="settings-card">
+        <span class="eyebrow">Portada</span>
+        <h3>Vista pública</h3>
+        <p>Abre la experiencia del usuario para validar la portada, media y composicion general.</p>
+        <a class="btn-primary" href="{% url 'vista_publica' %}">Abrir vista publica</a>
+    </article>
+
+    <article class="settings-card">
+        <span class="eyebrow">Media 3D</span>
+        <h3>Gestor de portada</h3>
+        <p>Cambia el video o la secuencia animada desde un solo lugar con previsualizacion activa.</p>
+        <a class="btn-secondary" href="{% url 'gestor_3d' %}">Ir al gestor 3D</a>
+    </article>
+
+    <article class="settings-card">
+        <span class="eyebrow">Accesos</span>
+        <h3>Trabajo rapido</h3>
+        <ul class="settings-links">
+            <li><a href="{% url 'funko' %}">Administrar sets</a></li>
+            <li><a href="{% url 'categoria' %}">Administrar categorias</a></li>
+            <li><a href="{% url 'coleccion' %}">Administrar colecciones</a></li>
+        </ul>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+            <span class="brand-chip red"></span>
+            <span class="brand-chip blue"></span>
+        </div>
+        <div>
+            <div class="brand-name">{{ brand_name|default:"LEGO Technic" }}</div>
+            <div class="brand-tag">{{ brand_tagline|default:"Panel administrativo" }}</div>
+        </div>
+    </div>
+
+    <nav class="nav-menu">
+        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'vista_publica' %}active{% endif %}" href="{% url 'vista_publica' %}">
+            <i class="bi bi-eye-fill"></i>
+            Vista publica
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'gestor_3d' %}active{% endif %}" href="{% url 'gestor_3d' %}">
+            <i class="bi bi-camera-video-fill"></i>
+            Gestor 3D
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'funko' %}active{% endif %}" href="{% url 'funko' %}">
+            <i class="bi bi-box-seam"></i>
+            Sets
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'categoria' %}active{% endif %}" href="{% url 'categoria' %}">
+            <i class="bi bi-tags-fill"></i>
+            Categorias
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'coleccion' %}active{% endif %}" href="{% url 'coleccion' %}">
+            <i class="bi bi-collection-play-fill"></i>
+            Colecciones
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'configuracion' %}active{% endif %}" href="{% url 'configuracion' %}">
+            <i class="bi bi-gear-fill"></i>
+            Configuracion
+        </a>
+    </nav>
+
+    <div class="sidebar-card">
+        <p>Contenido 3D</p>
+        <strong>Area lista</strong>
+        <span>Cuando subas el video 3D lo integramos en una seccion tecnica y limpia.</span>
+    </div>
+
+    <a class="logout-link" href="{% url 'logout' %}">
+        <i class="bi bi-box-arrow-right"></i>
+        Cerrar sesion
+    </a>
+</aside>

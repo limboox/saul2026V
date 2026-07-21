@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="crud-head">
+    <div>
+        <h2>{{ title }}</h2>
+        <p>Listado general de registros.</p>
+    </div>
+    <a href="{% url create_url %}" class="crud-add">
+        <i class="bi bi-plus-lg"></i>
+        Nuevo registro
+    </a>
+</div>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                {% for header in headers %}
+                    <th>{{ header }}</th>
+                {% endfor %}
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    {% if title == 'Motocicletas' %}
+                        <td>{{ item.nombre }}</td>
+                        <td>{{ item.precio }}</td>
+                        <td>{{ item.stock }}</td>
+                        <td>{{ item.marca }}</td>
+                        <td>{{ item.categoria }}</td>
+                    {% else %}
+                        <td>{{ item.nombre }}</td>
+                    {% endif %}
+                    <td class="crud-actions">
+                        <a href="{% url edit_url item.pk %}">Editar</a>
+                        <a href="{% url delete_url item.pk %}">Eliminar</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="{{ headers|length|add:'1' }}">No hay registros todavía.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

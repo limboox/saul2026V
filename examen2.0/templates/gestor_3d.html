@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head section-head-spaced">
+    <div>
+        <span class="eyebrow">Gestor 3D</span>
+        <h2>Actualizar portada y media principal</h2>
+        <p>Sube un nuevo video, cambia el estado activo y revisa como quedara en la portada publica.</p>
+    </div>
+    <a class="btn-secondary" href="{% url 'vista_publica' %}">Ver vista publica</a>
+</section>
+
+<section class="manager-grid">
+    <article class="panel-card">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Media actual</span>
+                <h3>Portada activa</h3>
+            </div>
+            <span class="status-chip">{{ current_media.tipo|default:"frames" }}</span>
+        </div>
+
+        <div class="media-preview">
+            {% if hero_is_video and hero_video_url %}
+                <video controls autoplay muted loop playsinline poster="{{ hero_frame_url }}">
+                    <source src="{{ hero_video_url }}" type="{{ hero_video_mime }}">
+                </video>
+            {% else %}
+                <img
+                    class="public-media"
+                    src="{{ hero_frame_url }}"
+                    alt="Portada actual"
+                    loading="eager"
+                    decoding="async"
+                    fetchpriority="high"
+                >
+            {% endif %}
+        </div>
+
+        <div class="manager-meta">
+            <strong>{{ current_media.titulo|default:"Sin media activa" }}</strong>
+            <span>
+                {% if current_media and current_media.archivo %}
+                    {{ current_media.descripcion|default:"Media lista para portada." }}
+                {% else %}
+                    Aun no hay un archivo cargado. La vista usa la secuencia actual como respaldo.
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="media-stats">
+            <div>
+                <span>Tipo</span>
+                <strong>{{ current_media.tipo|default:"frames" }}</strong>
+            </div>
+            <div>
+                <span>Frames</span>
+                <strong>{{ hero_frame_total }}</strong>
+            </div>
+            <div>
+                <span>Prefijo</span>
+                <strong>{{ hero_frame_prefix }}</strong>
+            </div>
+        </div>
+
+        <div class="media-note">
+            <strong>Consejo</strong>
+            <p>Si cargas video, el panel lo tomara como portada principal. Formatos detectados: mp4, webm, ogg, mov y m4v. Si eliges secuencia, el sistema usa los fotogramas en orden.</p>
+        </div>
+    </article>
+
+    <article class="panel-card">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Cambiar media</span>
+                <h3>Nuevo archivo</h3>
+            </div>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="crud-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary">Guardar media</button>
+        </form>
+
+        <p class="media-note">
+            Si eliges <strong>Secuencia de fotogramas</strong>, puedes cambiar el prefijo y los datos de la animacion para apuntar a otra carpeta.
+        </p>
+    </article>
+</section>
+{% endblock %}

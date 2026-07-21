@@ -1,0 +1,24 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% include "head/head.html" %}
+</head>
+<body>
+    {% if request.resolver_match.url_name != "login" %}
+    <div class="app-shell">
+        {% include "sidebar/sidebar.html" %}
+        <div class="app-main">
+            {% include "header/header.html" %}
+            <main class="app-content">
+                {% block content %}{% endblock %}
+            </main>
+            {% include "footer/footer.html" %}
+        </div>
+    </div>
+    {% else %}
+        {% block auth_content %}{% endblock %}
+    {% endif %}
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

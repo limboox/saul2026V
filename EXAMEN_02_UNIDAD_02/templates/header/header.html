@@ -1,0 +1,18 @@
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="topbar-toggle" type="button" aria-label="Abrir menú">
+            <i class="bi bi-list"></i>
+        </button>
+        <span class="topbar-title">Panel de Control</span>
+    </div>
+
+    <div class="topbar-right">
+        <button class="theme-btn" type="button" id="themeToggle" aria-label="Cambiar tema">
+            <i class="bi bi-sun" id="themeIcon"></i>
+        </button>
+        <div class="user-mini">
+            <div class="user-avatar">{{ request.user.username|first|upper }}</div>
+            <span>{{ request.user.username }}</span>
+        </div>
+    </div>
+</header>

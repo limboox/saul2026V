@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block auth_content %}
+<section class="auth-shell">
+    <div class="auth-card">
+        <div class="auth-copy">
+            <span class="eyebrow">LEGO Technic Admin</span>
+            <h1>Ingresa al panel profesional</h1>
+            <p>Gestiona el catalogo, deja listo el video 3D y administra toda la pagina desde aqui.</p>
+        </div>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <label>Usuario</label>
+            <input type="text" name="username" placeholder="admin" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+
+            <button type="submit" class="btn-primary btn-full">Entrar</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

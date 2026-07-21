@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-panel">
+    <div class="hero-copy">
+        <span class="eyebrow">Centro de control</span>
+        <h2>Gestiona LEGO Technic con un panel limpio y preciso</h2>
+        <p>Organiza sets, categorias y colecciones con una interfaz mas sobria, tecnica y facil de recorrer.</p>
+        <div class="hero-actions">
+            <a class="btn-primary" href="{% url 'funko' %}">Ver sets</a>
+            <a class="btn-secondary" href="{% url 'configuracion' %}">Ajustes</a>
+        </div>
+        <div class="hero-badges">
+            <span class="badge-pill">Vista publica</span>
+            <span class="badge-pill">Gestor 3D</span>
+            <span class="badge-pill">Animacion activa</span>
+        </div>
+    </div>
+    <div class="frame-panel">
+            <div class="frame-stage">
+                {% if hero_is_video and hero_video_url %}
+                    <video class="frame-image" controls autoplay muted loop playsinline poster="{{ hero_frame_url }}">
+                        <source src="{{ hero_video_url }}" type="{{ hero_video_mime }}">
+                    </video>
+                {% else %}
+                    <img
+                        class="frame-image"
+                        src="{{ hero_frame_url }}"
+                        alt="Portada LEGO Technic"
+                        loading="eager"
+                        decoding="async"
+                        fetchpriority="high"
+                    >
+                {% endif %}
+        </div>
+        <div class="hero-panel-card">
+            <div class="panel-headline">
+                <span class="eyebrow">Media activa</span>
+                <h3>{{ hero_media.titulo|default:"Secuencia LEGO Technic" }}</h3>
+                <p>
+                    {% if hero_media and hero_media.descripcion %}
+                        {{ hero_media.descripcion }}
+                    {% else %}
+                        La portada usa una imagen fija como respaldo visual.
+                    {% endif %}
+                </p>
+            </div>
+            <div class="hero-metric">
+                <span>Inventario total</span>
+                <strong>S/ {{ total_valor }}</strong>
+            </div>
+            <div class="hero-bars">
+                <div><span class="bar-label">Sets</span><i style="width: 88%"></i></div>
+                <div><span class="bar-label">Categorias</span><i style="width: 64%"></i></div>
+                <div><span class="bar-label">Colecciones</span><i style="width: 72%"></i></div>
+            </div>
+            <div class="frame-controls">
+                {% if hero_is_video and hero_video_url %}
+                    <span class="status-chip">Video activo</span>
+                    <a class="btn-secondary" href="{% url 'gestor_3d' %}">Cambiar media</a>
+                {% else %}
+                    <span class="status-chip">Portada fija</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card lego-yellow">
+        <span>Sets</span>
+        <strong>{{ total_funkos }}</strong>
+        <small>Productos cargados</small>
+    </article>
+    <article class="stat-card lego-red">
+        <span>Categorias</span>
+        <strong>{{ total_categorias }}</strong>
+        <small>Organizacion del catalogo</small>
+    </article>
+    <article class="stat-card lego-blue">
+        <span>Colecciones</span>
+        <strong>{{ total_colecciones }}</strong>
+        <small>Lanzamientos y series</small>
+    </article>
+    <article class="stat-card lego-gray">
+        <span>Destacados</span>
+        <strong>{{ total_destacados }}</strong>
+        <small>Unidades especiales</small>
+    </article>
+</section>
+
+<section class="content-grid">
+    <article class="panel-card">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Vista del usuario</span>
+                <h3>Previsualizacion publica</h3>
+            </div>
+        </div>
+        <p>Revisa como se vera la portada antes de publicar cambios. Esta vista te ayuda a validar el video y la narrativa visual.</p>
+        <a class="btn-primary" href="{% url 'vista_publica' %}">Abrir vista publica</a>
+    </article>
+
+    <article class="panel-card">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Gestor 3D</span>
+                <h3>Actualizar media</h3>
+            </div>
+        </div>
+        <p>Sube un nuevo video o cambia la secuencia actual sin tocar el resto del sitio.</p>
+        <a class="btn-secondary" href="{% url 'gestor_3d' %}">Ir al gestor 3D</a>
+    </article>
+
+    <article class="panel-card">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Contenido del sitio</span>
+                <h3>Organizacion rapida</h3>
+            </div>
+        </div>
+        <ul class="checklist">
+            {% for item in proximos %}
+                <li><i class="bi bi-check2-circle"></i> {{ item }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+
+<section class="table-section">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Vista rapida</span>
+            <h3>Accesos de trabajo</h3>
+        </div>
+    </div>
+    <div class="quick-links">
+        <a class="quick-link" href="{% url 'vista_publica' %}">
+            <i class="bi bi-eye-fill"></i>
+            <span>
+                <strong>Vista publica</strong>
+                <small>Ver como cliente</small>
+            </span>
+        </a>
+        <a class="quick-link" href="{% url 'gestor_3d' %}">
+            <i class="bi bi-camera-video-fill"></i>
+            <span>
+                <strong>Gestor 3D</strong>
+                <small>Editar portada y media</small>
+            </span>
+        </a>
+        <a class="quick-link" href="{% url 'funko_nuevo' %}">
+            <i class="bi bi-box-seam"></i>
+            <span>
+                <strong>Nuevo set</strong>
+                <small>Agregar producto</small>
+            </span>
+        </a>
+    </div>
+</section>
+
+<section class="table-section">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Recientes</span>
+            <h3>Ultimos sets agregados</h3>
+        </div>
+        <a class="text-link" href="{% url 'funko_nuevo' %}">Nuevo set</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Categoria</th>
+                    <th>Coleccion</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recientes %}
+                    <tr>
+                        <td>{{ item.nombre }}</td>
+                        <td>S/ {{ item.precio }}</td>
+                        <td>{{ item.stock }}</td>
+                        <td>{{ item.categoria }}</td>
+                        <td>{{ item.coleccion }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">Aun no hay productos creados.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="table-section">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Alertas</span>
+            <h3>Stock bajo</h3>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Stock</th>
+                    <th>Categoria</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in bajo_stock %}
+                    <tr>
+                        <td>{{ item.nombre }}</td>
+                        <td>{{ item.stock }}</td>
+                        <td>{{ item.categoria }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">No hay alertas por ahora.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

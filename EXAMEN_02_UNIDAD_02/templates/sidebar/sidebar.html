@@ -1,0 +1,46 @@
+<aside class="sidebar">
+    <div class="brand-box">
+        <div class="brand-logo">A</div>
+        <div>
+            <div class="brand-title">Mi Panel</div>
+        </div>
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="btn-dashboard">
+        <i class="bi bi-speedometer2"></i>
+        Ir al dashboard
+    </a>
+
+    <nav class="side-menu">
+        <p class="menu-label">Inicio</p>
+        <a href="{% url 'dashboard' %}" class="menu-link active">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+
+        <p class="menu-label">Catálogo</p>
+        <a href="{% url 'categoria' %}" class="menu-link">
+            <i class="bi bi-folder2"></i>
+            Categorías
+        </a>
+        <a href="{% url 'marca' %}" class="menu-link">
+            <i class="bi bi-tag"></i>
+            Marcas
+        </a>
+        <a href="{% url 'moto' %}" class="menu-link">
+            <i class="bi bi-bicycle"></i>
+            Motocicletas
+        </a>
+
+        <p class="menu-label">Sistema</p>
+        <a href="{% url 'configuracion' %}" class="menu-link">
+            <i class="bi bi-gear"></i>
+            Configuracion
+        </a>
+    </nav>
+
+    <a href="{% url 'logout' %}" class="btn-logout">
+        <i class="bi bi-box-arrow-right"></i>
+        Cerrar sesión
+    </a>
+</aside>
